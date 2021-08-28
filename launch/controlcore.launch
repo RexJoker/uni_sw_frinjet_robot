@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <node name="ledcontrol_panel" pkg="controlcore" type="ledcontrol_panel" output="screen"/> 
+  <node name="led_station" pkg="controlcore" type="led_station" output="screen"/>
+</launch>
