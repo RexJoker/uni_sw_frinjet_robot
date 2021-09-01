@@ -1,0 +1,40 @@
+---
+header: 
+  seq: 2378
+  stamp: 
+    secs: 119
+    nsecs: 102000000
+  frame_id: "/map"
+ns: "inz_jetrobot"
+id: 0
+type: 0
+action: 0
+pose: 
+  position: 
+    x: 0.0533623413028
+    y: 0.471343856793
+    z: 0.128749428862
+  orientation: 
+    x: -5.99221002287e-06
+    y: -2.04022172147e-06
+    z: 0.0492108310359
+    w: 0.998788413063
+scale: 
+  x: 0.5
+  y: 0.1
+  z: 0.1
+color: 
+  r: 1.0
+  g: 0.0
+  b: 0.0
+  a: 1.0
+lifetime: 
+  secs: 0
+  nsecs:         0
+frame_locked: False
+points: []
+colors: []
+text: ''
+mesh_resource: ''
+mesh_use_embedded_materials: False
+---

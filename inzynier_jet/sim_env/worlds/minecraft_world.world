@@ -1,0 +1,32 @@
+<?xml version "1.0" ?>
+
+<sdf version="1.5">
+ <world name="minecraft_world.world">
+ 
+    <!-- Dodanie podloza -->
+    <include>
+	   <url>model://ground_plane</url>
+	   <material>
+ 	       <script>
+	            <url>file://media/materials/scripts/gazebo.material</url>
+	       </script>
+	   </material>
+    </include>
+
+    <!-- Globalne zrodlo swiatla -->
+    <include>
+	   <url>model://sun</url>
+    </include>
+
+    <!-- Ustawienia do symulacji -->
+    <physics name="ode_70iters" type="ode">
+	   <real_time_update_rate>1500</real_time_update_rate>
+	   <ode>
+	     <solver>
+	       <type>qucik</type>
+	       <type>qucik</type>
+	     </solver>
+	   </ode>
+    </physics>
+ </world>
+</sdf>

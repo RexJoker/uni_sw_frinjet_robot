@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 2.8.3)
+project(control_core)
+
+find_package(catkin REQUIRED COMPONENTS
+  roscpp
+  rospy
+  nav_msgs
+  visualization_msgs
+)
+catkin_package(
+    CATKIN_DEPENDS
+    roscpp
+    rospy
+)
+
+include_directories(
+  ${catkin_INCLUDE_DIRS}
+  ${src}
+  ${scripts}
+)
+
+add_executable(inzynier_jetrobotViz scripts/MarkerSubPub.py)
+target_link_libraries(inzynier_jetrobotViz ${catkin_LIBRARIES})
+add_dependencies(inzynier_jetrobotViz ${catkin_EXPORTED_TARGETS})
