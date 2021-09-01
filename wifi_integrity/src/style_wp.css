@@ -1,13 +1,8 @@
-body {background-color: powderblue;}
-h1 {
-    color: blue;
-    font-family: verdana;
-    font-size: 300%;
-}
-p {
-    color: red;
-    font-family: courier;
-    font-size: 160%;
-    border: 2px solid blueviolet;
-    padding: 30px;
-}
+*{box-sizing: border-box;}
+body{font-family: 'Courier New', Courier, monospace;background-color: rgb(64, 255, 47);}
+.header{background-color: rgb(30, 158, 4);}
+.section{background-color: rgb(64, 255, 47);height: 140px;border-bottom: 3px solid black;border-left:3px solid black;border-right:3px solid black}
+.column {float: left;width: 50%; padding: 10px;border-bottom:3px solid black;}
+.row:after {content: "";display: table;clear: both;}
+.footer{padding: 10px; text-align: center;}
+@media(max-width: 600px){.column{width: 100%;}}
