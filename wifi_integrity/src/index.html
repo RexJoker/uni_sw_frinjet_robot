@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>FRinJet robot control webpage</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <script type="text/javascript" src="https://static.robotwebtools.org/roslibjs/current/roslib.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vue"></script>
+
+        <!--<link rel="stylesheet" href="style_wp.css">-->
+        
+        <style>
+            *{box-sizing: border-box;}
+            body{font-family: 'Courier New', Courier, monospace;background-color: rgb(64, 255, 47);}
+            .header{background-color: rgb(30, 158, 4);}
+            .section{background-color: rgb(64, 255, 47);height: 140px;border-bottom: 3px solid black;border-left:3px solid black;border-right:3px solid black}
+            .column {float: left;width: 50%; padding: 10px;border-bottom:3px solid black;}
+            .row:after {content: "";display: table;clear: both;}
+            .footer{padding: 10px; text-align: center;}
+            @media(max-width: 600px){.column{width: 100%;}}
+        </style>
+    </head>
+    <body>
+        <div class="header" style="font-size: 40px;text-align: center;">
+           <strong>FRinJet Webpage for Wi-Fi Control</strong>
+        </div>
+        <div id="ROS_app">
+            <div class="section" style="font-size: 20px;">
+                <div class="row" style="height: 90px;">
+                    <div class="column" style="width: 50%;height: 140px;">
+                        <span><strong>Workspace for ROS Webbridge</strong></span>
+                        <br>
+                        <label>Address ROS Webbridge workspace:<input type="text" v-model="ws_address" style="width: 200px;"></label>
+                    </div>
+                    <div class="column" style="width: 50%;height: 140px;">
+                        <span><strong>Connection status: </strong>
+                            <span v-if="status" style="color: rgb(17, 0, 255);">Connected</span>
+                            <span v-if="!status" style="color: red">Disconnected</span>
+                        </span>
+                        <br>
+                        <button :disabled="connecting" @click="connect" v-if="!status" style="color: white;background-color: green; font-size: 20px;">Connect</button>
+                        <button :disabled="connecting" @click="disconnect" v-else style="color: white;background-color: red; font-size: 20px;">Disconnect</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row; height: 400px">
+                <div class="column" style="background-color: orange;width:85%; height: 400px; border-left:3px solid black">
+                    <div id="status1" style="color: red;">Joystick 1</div>
+                    <hr>
+                    <div style="border: 1px solid red ;position:absolute; width: 128px; left:100px; top:350px;">
+                        <img src="images/joystick-base.png"/>
+                        <div id="stick1" style="position:absolute; left:32px; top:32px;">
+                            <img src="images/joystick-red.png"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="column" style="background-color: rgb(154, 156, 173);width: 15%; height: 400px; border-right:3px solid black;border-left:3px solid black">
+                    Space for Control Buttons
+                </div>
+            </div>
+            <div class="footer">
+                <p>Logs:<span v-for="logs">{{ logs }}</span></p>
+            </div>
+        </div>
+        <script type="text/javascript" src="main.js"></script>
+    </body>
+</html>
