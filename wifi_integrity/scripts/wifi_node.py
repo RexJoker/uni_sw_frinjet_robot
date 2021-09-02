@@ -1,0 +1,73 @@
+import rospy
+import math
+from std_msgs.msg import String
+from gamepad_control.msg import motor_pwm
+
+class wifi_node(object):
+    def __init__(self):
+        rospy.init_node('wifi_node', anonymous=True)
+        self.sub = rospy.Subscriber("wifi_topic", String, self.callbackstring)
+        self.pub = rospy.Publisher("motor_request", motor_pwm, queue_size=10)
+        self.string_data = String()
+        self.joy_cords = {
+            'x': 0.0,
+            'y': 0.0
+        }
+        self.update = False
+
+    def callbackstring(self, str_msg):
+        self.string_data = str_msg.data
+        split_xy = str_msg.data.split(';')
+        if((self.joy_cords.get('x') != float(split_xy[0])) or (self.joy_cords.get('y') != float(split_xy[1]))):
+            self.joy_cords['x'] = float(split_xy[0])
+            self.joy_cords['y'] = float(split_xy[1])
+            self.update = True
+        
+def joy2pwm(x, y, wifi):
+    # convert to polar
+    r = math.hypot(x, y)
+    t = math.atan2(y, x)
+
+    # rotate by 45 degrees
+    t += math.pi / 4
+
+    # back to cartesian
+    left = r * math.cos(t)
+    right = r * math.sin(t)
+
+    # rescale the new coords
+    left = left * math.sqrt(2)
+    right = right * math.sqrt(2)
+
+    # clamp to -1/+1
+    left = max(-1, min(left, 1))
+    right = max(-1, min(right, 1))
+    #    print("left= ", left)
+    #    print("right =", right)
+    # Przeskalowanie na wartosci PWM
+    left = 100 * left
+    left = int(left)
+    right = 100 * right
+    right = int(right)
+    print("left= ", left)
+    print("right =", right)
+    # Konstrukcja wiadomosci motor_signal.msg
+    motormsg = motor_pwm()
+    motormsg.pwm_a = left
+    motormsg.pwm_b = right
+    wifi.pub.publish(motormsg)
+    return False
+
+
+
+def main():
+    wifi = wifi_node()
+    rate = rospy.Rate(10)
+    while not rospy.is_shutdown():
+        if(wifi.update):
+            wifi.update = joy2pwm(wifi.joy_cords.get('x'),wifi.joy_cords.get('y'), wifi)
+        rate.sleep()
+
+if __name__ == '__main__':
+    main()
+    rospy.spin()
