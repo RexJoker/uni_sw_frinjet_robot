@@ -24,6 +24,7 @@ class wifi_node(object):
             self.update = True
         
 def joy2pwm(x, y, wifi):
+    y = -1 * y
     # convert to polar
     r = math.hypot(x, y)
     t = math.atan2(y, x)

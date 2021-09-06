@@ -9,7 +9,9 @@ class bluetooth_ros(object):
         rospy.init_node('bluetooth_node', anonymous=True)
         self.pub1 = rospy.Publisher('motor_request', motor_pwm, queue_size=1)
 
-def joy2pwm(x, y, ros):
+def joy2pwm(y, x, ros):
+    x = -1 * x
+    y = -1 * y
     # convert to polar
     r = math.hypot(x, y)
     t = math.atan2(y, x)
@@ -41,18 +43,19 @@ def joy2pwm(x, y, ros):
     motormsg = motor_pwm()
     motormsg.pwm_a = left
     motormsg.pwm_b = right
-    ros.pub.publish(motormsg)
+    ros.pub1.publish(motormsg)
 
-def string2msgs(blue_string):
-    blue_split = float(blue_string.split(';'))
-    joy2pwm(blue_split[0],blue_split[1])
+def string2msgs(blue_string, ros):
+    blue_split = blue_string.split(';')
+    joy2pwm(float(blue_split[0]),float(blue_split[1]), ros)
 
 def main(ros, blue):
     rate = rospy.Rate(10)
     while not rospy.is_shutdown():
         response = blue.readline()
         blue_single_msg = response.split('\r\n')
-        string2msgs(blue_single_msg)
+        if (blue_single_msg[0].find(';') != -1):
+            string2msgs(blue_single_msg[0], ros)
         rate.sleep()
 
 
