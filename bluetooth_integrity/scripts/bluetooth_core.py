@@ -9,7 +9,7 @@ class bluetooth_ros(object):
         rospy.init_node('bluetooth_node', anonymous=True)
         self.pub1 = rospy.Publisher('motor_request', motor_pwm, queue_size=1)
 
-def joy2pwm(y, x, ros):
+def joy2pwm(y, x, max, ros):
     x = -1 * x
     y = -1 * y
     # convert to polar
@@ -33,9 +33,9 @@ def joy2pwm(y, x, ros):
     #    print("left= ", left)
     #    print("right =", right)
     # Przeskalowanie na wartosci PWM
-    left = 100 * left
+    left = max * left
     left = int(left)
-    right = 100 * right
+    right = max * right
     right = int(right)
     print("left= ", left)
     print("right =", right)
@@ -47,7 +47,7 @@ def joy2pwm(y, x, ros):
 
 def string2msgs(blue_string, ros):
     blue_split = blue_string.split(';')
-    joy2pwm(float(blue_split[0]),float(blue_split[1]), ros)
+    joy2pwm(float(blue_split[0]),float(blue_split[1]),int(blue_split[2]), ros)
 
 def main(ros, blue):
     rate = rospy.Rate(10)
