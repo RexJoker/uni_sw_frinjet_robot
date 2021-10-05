@@ -1,2 +1,2 @@
-int32 pwm_a
-int32 pwm_b
+int16 pwm_a
+int16 pwm_b
