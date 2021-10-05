@@ -9,7 +9,8 @@ var ROS_app = new Vue({
         topic: null,
         message: null,
         joy_x: null,
-        joy_y: null
+        joy_y: null,
+        pwm_max: 40,
     },
     methods: {
         connect: function() {
@@ -40,7 +41,7 @@ var ROS_app = new Vue({
             })
         },
         send_msg: function() {
-            this.message = new ROSLIB.Message({data:`${this.joy_x};${this.joy_y}`}),
+            this.message = new ROSLIB.Message({data:`${this.joy_x};${this.joy_y};${this.pwm_max}`}),
             this.setTopic(),
             this.topic.publish(this.message)
         },

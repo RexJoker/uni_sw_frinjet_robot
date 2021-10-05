@@ -13,6 +13,7 @@ class wifi_node(object):
             'x': 0.0,
             'y': 0.0
         }
+        self.pwm_max = 20
         self.update = False
 
     def callbackstring(self, str_msg):
@@ -22,8 +23,11 @@ class wifi_node(object):
             self.joy_cords['x'] = float(split_xy[0])
             self.joy_cords['y'] = float(split_xy[1])
             self.update = True
+        if self.pwm_max != int(split_xy[2]):
+            self.pwm_max = int(split_xy[2])
+            self.update = True
         
-def joy2pwm(x, y, wifi):
+def joy2pwm(x, y, wifi, max_duty):
     y = -1 * y
     # convert to polar
     r = math.hypot(x, y)
@@ -46,9 +50,9 @@ def joy2pwm(x, y, wifi):
     #    print("left= ", left)
     #    print("right =", right)
     # Przeskalowanie na wartosci PWM
-    left = 100 * left
+    left = max_duty * left
     left = int(left)
-    right = 100 * right
+    right = max_duty * right
     right = int(right)
     print("left= ", left)
     print("right =", right)
@@ -66,7 +70,7 @@ def main():
     rate = rospy.Rate(10)
     while not rospy.is_shutdown():
         if(wifi.update):
-            wifi.update = joy2pwm(wifi.joy_cords.get('x'),wifi.joy_cords.get('y'), wifi)
+            wifi.update = joy2pwm(wifi.joy_cords.get('x'),wifi.joy_cords.get('y'), wifi, wifi.pwm_max)
         rate.sleep()
 
 if __name__ == '__main__':
