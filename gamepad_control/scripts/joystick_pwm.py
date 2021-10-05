@@ -7,23 +7,41 @@ from gamepad_control.msg import motor_pwm
 
 class joysticks(object):
     def __init__(self):
+        rospy.init_node('joystick_motor', anonymous=True)
         self.sub = rospy.Subscriber('joy', Joy, self.callbackjoy)
         self.pub = rospy.Publisher('motor_request', motor_pwm, queue_size=1)
         self.joy_data = Joy()
         self.joy_x = 0
         self.joy_y = 0
+        self.max_duty = 40
         self.update = False
-
+        self.button = [0, 0, 0, 0]
+        #[ButtonA, ButtonB, ButtonX, ButtonY]
     def callbackjoy(self, joy_msg):
         self.joy_data = joy_msg
         # print("x: ", joy_msg.axes[0])
         # print("y: ", joy_msg.axes[1])
         self.joy_x = (-1) * joy_msg.axes[0]
         self.joy_y = joy_msg.axes[1]
+        if self.button[0] < joy_msg.buttons[0]:
+            self.max_duty -= 1
+        if self.button[1] < joy_msg.buttons[1]:
+            self.max_duty += 1
+        if self.button[2] < joy_msg.buttons[3]:
+            self.max_duty -= 5
+        if self.button[3] < joy_msg.buttons[4]:
+            self.max_duty += 5
+        self.button = [joy_msg.buttons[0], joy_msg.buttons[1], joy_msg.buttons[3], joy_msg.buttons[4]]
         self.update = True
 
 
-def joy2pwm(x, y):
+def joy2pwm(x, y, max_duty, jojo):
+    if max_duty > 100:
+        max_duty = 100
+        print("max_duty too high!")
+    if max_duty < 10:
+        max_duty = 10
+        print("max_duty too low!")
     # convert to polar
     r = math.hypot(x, y)
     t = math.atan2(y, x)
@@ -45,28 +63,27 @@ def joy2pwm(x, y):
     #    print("left= ", left)
     #    print("right =", right)
     # Przeskalowanie na wartosci PWM
-    left = 100 * left
+    left = max_duty * left
     left = int(left)
-    right = 100 * right
+    right = max_duty * right
     right = int(right)
+    print(max_duty)
     print("left= ", left)
     print("right =", right)
     # Konstrukcja wiadomosci motor_signal.msg
     motormsg = motor_pwm()
     motormsg.pwm_a = left
     motormsg.pwm_b = right
-    jojo = joysticks()
     jojo.pub.publish(motormsg)
     return False
 
 
 def main():
-    rospy.init_node('joystick_motor', anonymous=True)
     jojo = joysticks()
     rate = rospy.Rate(10)
     while not rospy.is_shutdown():
         if jojo.update:
-            jojo.update = joy2pwm(jojo.joy_y, jojo.joy_x)
+            jojo.update = joy2pwm(jojo.joy_y, jojo.joy_x, jojo.max_duty, jojo)
         rate.sleep()
 
 
