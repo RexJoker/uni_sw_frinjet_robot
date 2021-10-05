@@ -23,9 +23,10 @@ class wifi_node(object):
             self.joy_cords['x'] = float(split_xy[0])
             self.joy_cords['y'] = float(split_xy[1])
             self.update = True
-        if self.pwm_max != int(split_xy[2]):
-            self.pwm_max = int(split_xy[2])
-            self.update = True
+        if split_xy[2] != '':
+            if self.pwm_max != int(split_xy[2]):
+                self.pwm_max = int(split_xy[2])
+                self.update = True
         
 def joy2pwm(x, y, wifi, max_duty):
     #Ustawienie limitu skalowania wypelnienia
