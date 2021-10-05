@@ -28,6 +28,14 @@ class wifi_node(object):
             self.update = True
         
 def joy2pwm(x, y, wifi, max_duty):
+    #Ustawienie limitu skalowania wypelnienia
+    if max_duty > 100:
+        max_duty = 100
+        print("max_duty pwm is too high!")
+    if max_duty < 10:
+        max_duty = 10
+        print("max_duty pwm is too low!")
+
     y = -1 * y
     # convert to polar
     r = math.hypot(x, y)
@@ -60,6 +68,7 @@ def joy2pwm(x, y, wifi, max_duty):
     motormsg = motor_pwm()
     motormsg.pwm_a = left
     motormsg.pwm_b = right
+    print(max_duty)
     wifi.pub.publish(motormsg)
     return False
 
