@@ -9,7 +9,7 @@ class bluetooth_ros(object):
     def __init__(self):
         rospy.init_node('bluetooth_node', anonymous=True)
         self.pub1 = rospy.Publisher('motor_request', motor_pwm, queue_size=1)
-        self.sub1 = rospy.rospy.Subscriber("adc_topic", adc_signals , self.callbackadc)
+        self.sub1 = rospy.Subscriber("adc_topic", adc_signals , self.callbackadc)
         self.sensors = [0 ,0 ,0]
     def callbackadc(self, adc_data):
         self.sensors[0] = adc_data.sensor[0]
@@ -17,7 +17,15 @@ class bluetooth_ros(object):
         self.sensors[2] = adc_data.sensor[2]
         
 
-def joy2pwm(y, x, max, ros):
+def joy2pwm(y, x, max_duty, ros):
+    #Limit skalowania wypelnienia pwm
+    if max_duty > 100:
+        max_duty = 100
+        print("max_duty too high!")
+    if max_duty < 10:
+        max_duty = 10
+        print("max_duty too low!")
+
     x = -1 * x
     y = -1 * y
     # convert to polar
@@ -39,9 +47,9 @@ def joy2pwm(y, x, max, ros):
     left = max(-1, min(left, 1))
     right = max(-1, min(right, 1))
     # Przeskalowanie na wartosci PWM
-    left = max * left
+    left = int(max_duty) * left
     left = int(left)
-    right = max * right
+    right = int(max_duty) * right
     right = int(right)
     print("left= ", left)
     print("right =", right)
@@ -49,14 +57,15 @@ def joy2pwm(y, x, max, ros):
     motormsg = motor_pwm()
     motormsg.pwm_a = left
     motormsg.pwm_b = right
+    print(max_duty)
     ros.pub1.publish(motormsg)
 #Wstepna konwersja struktury przesylanych danych przez bluetooth
 def string2msgs(blue_string, ros):
     blue_split = blue_string.split(';')
-    joy2pwm(float(blue_split[0]),float(blue_split[1]),int(blue_split[2]), ros)
+    joy2pwm(float(blue_split[0]),float(blue_split[1]),float(blue_split[2]), ros)
 #Konwersja danych liczbowych z czujnikow na pakiet danych do bluetooth
 def sensors2string(sensor1, sensor2, sensor3):
-    return sensor1 + ';' + sensor2 + ';' + sensor3 + '\r\n'
+    return str(sensor1) + ';' + str(sensor2) + ';' + str(sensor3) + '\r\n'
 
 def main(ros, blue):
     rate = rospy.Rate(10)
