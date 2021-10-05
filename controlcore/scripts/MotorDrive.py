@@ -51,51 +51,11 @@ class GPIOStation(object):
             'dir': [0, 0, 0, 0]
         }
         self.update_motor = False
-        #self.update_txt = False
 
-    # def callbackstring(self, string_msg):
-    #     self.string_data = string_msg.data
-    #     self.update_txt = True
-    
     def callbackmotor(self, motor_msg):
         self.motor_data['pwm'] = motor_msg.pwm
         self.motor_data['dir'] = motor_msg.dir
         self.update_motor = True
-
-
-# def motor_cmdtxt_update(cmd_txt, update):
-#     if cmd_txt == "MoveStop":
-#         print("MoveStop commands")
-#         GPIO.output(Motor_GPIO.DIR.get("OUT") , GPIO.LOW)
-#         Motor_GPIO.Duties['A'] = Motor_GPIO.Duties['B'] = 10
-#     if cmd_txt == "MoveForward":
-#         print("MoveForward commands")
-#         GPIO.output(Motor_GPIO.DIR.get("A2B2"), GPIO.LOW)
-#         GPIO.output(Motor_GPIO.DIR.get("A1B1"), GPIO.HIGH)
-#         Motor_GPIO.Duties['A'] = Motor_GPIO.Duties['B'] = 100
-#     if cmd_txt == "MoveBackward":
-#         print("MoveBackward commands")
-#         GPIO.output(Motor_GPIO.DIR.get("A2B2"), GPIO.HIGH)
-#         GPIO.output(Motor_GPIO.DIR.get("A1B1"), GPIO.LOW)
-#         Motor_GPIO.Duties['A'] = Motor_GPIO.Duties['B'] = 75
-#     if cmd_txt == "MoveLeft":
-#         print("MoveLeft commands")
-#         GPIO.output(Motor_GPIO .DIR.get("A2B2"), GPIO.LOW)
-#         GPIO.output(Motor_GPIO.DIR.get("A1B1"), GPIO.HIGH)
-#         Motor_GPIO.Duties['A'] = 55
-#         Motor_GPIO.Duties['B'] = 80
-#     if cmd_txt == "MoveRight":
-#         print("MoveRight commands")
-#         GPIO.output(Motor_GPIO.DIR.get("A2B2"), GPIO.LOW)
-#         GPIO.output(Motor_GPIO.DIR.get("A1B1"), GPIO.HIGH)
-#         Motor_GPIO.Duties['A'] = 80
-#         Motor_GPIO.Duties['B'] = 55
-#     #print("wyp_a = ", wyp_a)
-#     #print("wyp_b = ", wyp_b)
-#     Motor_GPIO.pwm_a.ChangeDutyCycle(Motor_GPIO.Duties.get['A'])
-#     Motor_GPIO.pwm_b.ChangeDutyCycle(Motor_GPIO.Duties.get['B'])
-    
-#    return False
 
 #Funkcja przetwarzajaca dane zadania sygnalow sterownika silnika przez DMN
 def motor_signal_update(req_pwm, req_dir, update):
@@ -121,11 +81,6 @@ def main():
     GPIOStation()
     rate = rospy.Rate(10)
     while not rospy.is_shutdown():
-        # if GPIOStation.update:
-        #     GPIOStation.update = motor_cmdtxt_update(GPIOStation.string_data, GPIOStation.update_txt)
-        #     print("Wypelnienie sygnalu PWM_A = ", Motor_GPIO.Duties.get['A'])
-        #     print("Wypelnienie sygnalu PWM_B = ", Motor_GPIO.Duties.get['B'])
-        #     #print(GPIOStation.update)
         if GPIOStation.update_motor:
             GPIOStation.update_motor = motor_signal_update(GPIOStation.motor_data.get('pwm'), GPIOStation.motor_data.get('dir'), GPIOStation.update_motor)
             print("Wypelnienie sygnalu PWM_A = ", Motor_GPIO.Duties.get['A'])

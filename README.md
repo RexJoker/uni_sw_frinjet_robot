@@ -1,2 +1,2 @@
 # FRinJet-Robot
-Robot created on Robot Operating System. Made for education purposes
+Robot created on Robot Operating System. Made for educational purposes

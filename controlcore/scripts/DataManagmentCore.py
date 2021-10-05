@@ -26,18 +26,6 @@ class DataManagmentNode(object):
             115: "MoveBackward",
         }
         self.komenda = lista_komend.get(in_data.data, "MoveStop")
-        # if in_data.data == 120:
-        #     self.komenda = "MoveStop"
-        # if in_data.data == 119:
-        #     self.komenda = "MoveForward"
-        # if in_data.data == 97:
-        #     self.komenda = "MoveLeft"
-        # if in_data.data == 100:
-        #     self.komenda = "MoveRight"
-        # if in_data.data == 115:
-        #     self.komenda = "MoveBackward"
-        # rospy.loginfo("Command updated!")
-        # rospy.loginfo(self.komenda)
 
     def callbackmotpwm(self, pwm_data):
         # pwm_a
