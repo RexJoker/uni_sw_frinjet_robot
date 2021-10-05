@@ -3,11 +3,19 @@ import serial
 import rospy
 import math
 from gamepad_control.msg import motor_pwm
+from adc_i2c_integrity.msg import adc_signals
 
 class bluetooth_ros(object):
     def __init__(self):
         rospy.init_node('bluetooth_node', anonymous=True)
         self.pub1 = rospy.Publisher('motor_request', motor_pwm, queue_size=1)
+        self.sub1 = rospy.rospy.Subscriber("adc_topic", adc_signals , self.callbackadc)
+        self.sensors = [0 ,0 ,0]
+    def callbackadc(self, adc_data):
+        self.sensors[0] = adc_data.sensor[0]
+        self.sensors[1] = adc_data.sensor[1]
+        self.sensors[2] = adc_data.sensor[2]
+        
 
 def joy2pwm(y, x, max, ros):
     x = -1 * x
@@ -30,8 +38,6 @@ def joy2pwm(y, x, max, ros):
     # clamp to -1/+1
     left = max(-1, min(left, 1))
     right = max(-1, min(right, 1))
-    #    print("left= ", left)
-    #    print("right =", right)
     # Przeskalowanie na wartosci PWM
     left = max * left
     left = int(left)
@@ -44,10 +50,13 @@ def joy2pwm(y, x, max, ros):
     motormsg.pwm_a = left
     motormsg.pwm_b = right
     ros.pub1.publish(motormsg)
-
+#Wstepna konwersja struktury przesylanych danych przez bluetooth
 def string2msgs(blue_string, ros):
     blue_split = blue_string.split(';')
     joy2pwm(float(blue_split[0]),float(blue_split[1]),int(blue_split[2]), ros)
+#Konwersja danych liczbowych z czujnikow na pakiet danych do bluetooth
+def sensors2string(sensor1, sensor2, sensor3):
+    return sensor1 + ';' + sensor2 + ';' + sensor3 + '\r\n'
 
 def main(ros, blue):
     rate = rospy.Rate(10)
@@ -56,8 +65,8 @@ def main(ros, blue):
         blue_single_msg = response.split('\r\n')
         if (blue_single_msg[0].find(';') != -1):
             string2msgs(blue_single_msg[0], ros)
+        blue.write(sensors2string(ros.sensor[0], ros.sensor[1], ros.sensor[2]))
         rate.sleep()
-
 
 if __name__ == '__main__':
     ros = bluetooth_ros()
