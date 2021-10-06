@@ -14,7 +14,6 @@ def construct_adc_msg(ros, sensor1, sensor2, sensor3):
     ros.publish(sensor_msg)
 
 def main(ros):
-def main():
     adc_bus = SMBus(1)
     rate = rospy.Rate(10)
     adc_bus.write_byte_data(0x1D,0x24,0x80)
