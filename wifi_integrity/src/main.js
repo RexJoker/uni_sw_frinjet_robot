@@ -6,11 +6,17 @@ var ROS_app = new Vue({
         ws_address: 'ws://192.168.43.186:9090',
         logs: [],
         connecting: false,
-        topic: null,
-        message: null,
+        pub: null,
+        sub: null,
+        joy_msg: null,
         joy_x: null,
         joy_y: null,
         pwm_max: 40,
+        sensor1: 1.52,
+        sensor2: 2.86,
+        sensor3: 3.33,
+        temp_val: 4.75,
+        sensor_msg: null,
     },
     methods: {
         connect: function() {
@@ -33,17 +39,32 @@ var ROS_app = new Vue({
         disconnect: function() {
             this.ros.close()
         },
-        setTopic: function() {
-            this.topic = new ROSLIB.Topic({
+        setTopicPub: function() {
+            this.pub = new ROSLIB.Topic({
                 ros: this.ros,
                 name: '/wifi_topic',
                 messageType: 'std_msgs/String'
             })
         },
+        setTopicSub: function() {
+            this.sub = new ROSLIB.Topic({
+                ros: this.ros,
+                name: '/adc_topic',
+                messageType: 'std_msgs/Float32MutliArray'
+            })
+        },
         send_msg: function() {
-            this.message = new ROSLIB.Message({data:`${this.joy_x};${this.joy_y};${this.pwm_max}`}),
-            this.setTopic(),
-            this.topic.publish(this.message)
+            this.joy_msg = new ROSLIB.Message({data:`${this.joy_x};${this.joy_y};${this.pwm_max}`}),
+            this.setTopicPub(),
+            this.pub.publish(this.joy_msg)
+            this.setTopicSub(),
+            this.sub.subsrcibe(
+                function(sensor_msg){
+                    this.sensor1 = message.data[0];
+                    this.sensor2 = message.data[1];
+                    this.sensor3 = message.data[2];
+                    this.temp_val = message.data[3];
+            })
         },
     },
     mounted() {

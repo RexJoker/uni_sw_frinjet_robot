@@ -47,6 +47,14 @@
                 <div class="column" style="background-color: rgb(154, 156, 173);width: 15%; height: 400px; border-right:3px solid black;border-left:3px solid black">
                     <label for="index_max">PWM max duty:</label><br>
                     <input type="number" id="index_max" name="index_max" v-model="pwm_max" value=40 max="100" min="10"><br><br>
+                    <label for="sensor_label1"><strong>Sensor1:</strong></label><br>
+                    <label id="sensor_label1" v-model="sensor1">{{ sensor1 }}<br>
+                    <label for="sensor_label2"><strong>Sensor2:</strong></label><br>
+                    <label id="sensor_label2" v-model="sensor2">{{ sensor2 }}<br>
+                    <label for="sensor_label3"><strong>Sensor3:</strong></label><br>
+                    <label id="sensor_label3" v-model="sensor3">{{ sensor3 }}<br>
+                    <label for="temp_label"><strong>Temperature:</strong></label><br>
+                    <label id="temp_label" v-model="temp_val">{{ temp_val }}<br>
                 </div>
             </div>
             <div class="footer">
