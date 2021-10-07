@@ -3,18 +3,19 @@ import serial
 import rospy
 import math
 from gamepad_control.msg import motor_pwm
-from adc_i2c_integrity.msg import adc_signals
+from std_msgs.msg import Float32MultiArray
 
 class bluetooth_ros(object):
     def __init__(self):
         rospy.init_node('bluetooth_node', anonymous=True)
         self.pub1 = rospy.Publisher('motor_request', motor_pwm, queue_size=1)
-        self.sub1 = rospy.Subscriber("adc_topic", adc_signals , self.callbackadc)
-        self.sensors = [0 ,0 ,0]
+        self.sub1 = rospy.Subscriber("adc_topic", Float32MultiArray , self.callbackadc)
+        self.sensors = [1.32 ,2.64 ,3.96, 4.5]
     def callbackadc(self, adc_data):
-        self.sensors[0] = adc_data.sensor[0]
-        self.sensors[1] = adc_data.sensor[1]
-        self.sensors[2] = adc_data.sensor[2]
+        self.sensors[0] = adc_data.data[0]
+        self.sensors[1] = adc_data.data[1]
+        self.sensors[2] = adc_data.data[2]
+        self.sensors[3] = adc_data.data[2]
         
 
 def joy2pwm(y, x, max_duty, ros):
