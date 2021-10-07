@@ -2,13 +2,11 @@ import rospy
 import math
 from std_msgs.msg import String
 from gamepad_control.msg import motor_pwm
-from std_msgs.msg import Float32MultiArray
 
 class wifi_node(object):
     def __init__(self):
         rospy.init_node('wifi_node', anonymous=True)
         self.sub = rospy.Subscriber("wifi_topic", String, self.callbackstring)
-        self.sub2 = rospy.Subscriber("adc_topic", Float32MultiArray, self.callbackadc)
         self.pub = rospy.Publisher("motor_request", motor_pwm, queue_size=10)
         self.string_data = String()
         self.joy_cords = {
@@ -17,7 +15,7 @@ class wifi_node(object):
         }
         self.pwm_max = 20
         self.update = False
-        self.sensors = [1.32, 2.64, 3.96, 4.5]
+
     def callbackstring(self, str_msg):
         self.string_data = str_msg.data
         split_xy = str_msg.data.split(';')
@@ -29,11 +27,6 @@ class wifi_node(object):
             if self.pwm_max != int(split_xy[2]):
                 self.pwm_max = int(split_xy[2])
                 self.update = True
-    def callbackadc(self, adc_msg):
-        self.sensors[0] = adc_msg.data[0]
-        self.sensors[1] = adc_msg.data[1]
-        self.sensors[2] = adc_msg.data[2]
-        self.sensors[3] = adc_msg.data[2]
         
 def joy2pwm(x, y, wifi, max_duty):
     #Ustawienie limitu skalowania wypelnienia
@@ -79,6 +72,7 @@ def joy2pwm(x, y, wifi, max_duty):
     print(max_duty)
     wifi.pub.publish(motormsg)
     return False
+
 
 
 def main():
