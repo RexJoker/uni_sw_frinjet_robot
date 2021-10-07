@@ -27,19 +27,22 @@ def construct_adc_msg(ros, sensor1, sensor2, sensor3, sensor4):
     ros.publish(msg)
 
 def main(ros):
+    #Deklaracja i inicjalizacja komunikacji i2c miedzy jetson a ads_module
     busio_i2c = busio.I2C(board.SCL, board.SDA)
     adc_module = ADS.ADS1015(busio_i2c)
     rate = rospy.Rate(10)
     while not rospy.is_shutdown():
+        #Deklaracja i pobieranie danych z poszczegolnych pomiarow adc
         AIn0 = AnalogIn(adc_module, ADS.P0)
         AIn1 = AnalogIn(adc_module, ADS.P1)
         AIn2 = AnalogIn(adc_module, ADS.P2)
         AIn3 = AnalogIn(adc_module, ADS.P3)
-
+        #zaokraglenie do %.2f napiec z pomiarow adc
         volt_ain0 = round(AIn0.voltage, 2)
         volt_ain1 = round(AIn1.voltage, 2)
         volt_ain2 = round(AIn2.voltage, 2)
         volt_ain3 = round(AIn3.voltage, 2)
+        #konstrukcja msgs do ros
         construct_adc_msg(ros, volt_ain0, volt_ain1, volt_ain2, volt_ain3)
         rate.sleep()
 
