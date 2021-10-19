@@ -6,8 +6,9 @@ from std_msgs.msg import Int32
 
 class Keyboard(object):
     def __init__(self):
-         self.pub = rospy.Publisher('keyboard_topic', Int32, queue_size=1)
-         self.int32_data = Int32()
+        rospy.init_node('keyboard', anonymous=True)
+        self.pub = rospy.Publisher('keyboard_topic', Int32, queue_size=1)
+        self.int32_data = Int32()
 
 def Informacja():
     print("---------Reczne sterowanie robotem InzynierJet--------------")
@@ -19,7 +20,6 @@ def Informacja():
 
 def main():
     Informacja()
-    rospy.init_node('keyboard', anonymous=True)
     kboard = Keyboard()
     rate = rospy.Rate(10)
     while not rospy.is_shutdown():
