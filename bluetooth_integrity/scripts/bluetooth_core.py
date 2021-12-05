@@ -66,7 +66,7 @@ def string2msgs(blue_string, ros):
     joy2pwm(float(blue_split[0]),float(blue_split[1]),float(blue_split[2]), ros)
 #Konwersja danych liczbowych z czujnikow na pakiet danych do bluetooth
 def sensors2string(sensor1, sensor2, sensor3):
-    return str(sensor1) + ';' + str(sensor2) + ';' + str(sensor3) + '\r\n'
+    return str(round(sensor1, 2)) + ';' + str(round(sensor2, 2)) + ';' + str(round(sensor3, 2)) + '\r\n'
 
 def main(ros, blue):
     rate = rospy.Rate(10)
