@@ -67,10 +67,10 @@ def cstr_msg(pwm_a, dir_a1, dir_a2, pwm_b, dir_b1, dir_b2):
 def cmd_txt2motor(cmd):
     list_txt2motor = {
         "MoveStop": [0, 0, 0, 0, 0, 0],
-        "MoveForward": [100, 1, 0, 100, 1, 0],
-        "MoveLeft": [75, 1, 0, 88, 1, 0],
-        "MoveRight": [88, 1, 0, 75, 1, 0],
-        "MoveBackward": [100, 0, 1, 100, 0, 1],
+        "MoveForward": [70, 0, 1, 70, 1, 0],
+        "MoveLeft": [80, 0, 1, 20, 1, 0],
+        "MoveRight": [20, 0, 1, 80, 1, 0],
+        "MoveBackward": [70, 1, 0, 70, 0, 1],
     }
     mot_req = list_txt2motor.get(cmd, [0, 0, 0, 0, 0, 0])
     cstr_msg(mot_req[0], mot_req[1], mot_req[2], mot_req[3], mot_req[4], mot_req[5])
